@@ -1,0 +1,22 @@
+<div class="modal fade" id="deleteStudentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Confirm Delete</h1>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete @Model.Name?</p>
+      </div>
+      <div class="modal-footer">
+         <form asp-action="DeleteConfirm" asp-route-id=@Model.Id>
+             <button type="submit" class="btn btn-danger" aria-label="delete">
+                Delete
+             </button> 
+             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                Cancel
+             </button>
+         </form> 
+      </div>
+    </div>
+  </div>
+</div>

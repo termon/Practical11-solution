@@ -1,0 +1,102 @@
+@model Ticket
+
+<!-- TBC - Q1 - breadcrumb partial -->
+<partial name="_BreadCrumbs" model=@(new [] { ("/","Home"), ("/student","Students"),
+                                                                                           ($"/student/details/{Model.StudentId}", $"{Model.StudentId}"), ("",$"Ticket {Model.Id}") }) />
+
+
+<!-- Title bar -->
+<div class="border-bottom d-flex align-items-center justify-content-between mb-3">
+    <h3>View Ticket</h3>
+    <a asp-action="Details" asp-route-id="@Model.StudentId" class="btn btn-sm btn-light border"
+           aria-label="student details" title="student details">
+        <i class="bi bi-arrow-bar-left"></i>
+        <span class="d-none d-md-inline">Student</span>
+    </a>
+</div>
+
+<div class="card shadow rounded p-4">
+    <dl class="row">
+        <dt class="col-4 pb-1">Student</dt>
+        <dd class="col-8 pb-1">@Model.Student?.Name</dd>
+
+        <dt class="col-4 pb-1">Course</dt>
+        <dd class="col-8 pb-1">@Model.Student?.Course</dd>
+
+        <dt class="col-4 pb-1">Created On</dt>
+        <dd class="col-8 pb-1">@Model.CreatedOn</dd>
+
+        <dt class="col-4 pb-1">Issue</dt>
+        <dd class="col-8 pb-1">@Model.Issue</dd>
+
+        @if (Model.Active)
+        {
+            <dt class="col-4 pb-1">Status</dt>
+            <dd class="col-8 pb-1">
+                <span class="badge text-bg-success">Open</span>
+            </dd>
+        }
+        else
+        {
+            <dt class="col-4 pb-1">Status</dt>
+            <dd class="col-8 pb-1">
+                <span class="badge text-bg-info">Closed</span>
+            </dd>
+            
+            <dt class="col-4 pb-1">Resolution</dt>
+            <dd class="col-8 pb-1">@Model.Resolution</dd>
+            
+            <dt class="col-4 pb-1">Resolved On</dt>
+            <dd class="col-8 pb-1">@Model.ResolvedOn?.ToString("g")</dd>
+        }
+        
+    </dl>
+    <!-- Navigation links -->
+    <div>
+        <!-- check role before displaying navigation link -->
+       
+        <!-- add navigation link to Delete action, passing the correct route id parameter -->
+        <button asp-condition="@(Model.Active && User.IsInRole("admin"))" class="btn btn-sm btn-outline-danger border"
+                data-bs-toggle="modal" data-bs-target="#deleteTicketModal">
+            <i class="bi bi-trash"></i>
+            <span class="d-none d-md-inline">Delete</span>
+        </button>
+            
+        <button asp-condition="@(!Model.Active && User.IsInRole("admin"))" disabled
+                class="btn btn-sm btn-outline-secondary" aria-disabled="true" aria-label="ticket delete">
+            <i class="bi bi-trash"></i>
+            <span class="d-none d-md-inline">Delete</span>
+        </button>
+    </div>
+</div>
+
+
+<!-- TBC - add delete confirmation modal -->
+<div class="modal fade" id="deleteTicketModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Confirm Delete</h1>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this ticket?</p>
+            </div>
+            <div class="modal-footer">
+                <form asp-action="TicketDeleteConfirm" asp-route-id=@Model.Id>
+                    <button type="submit" class="btn btn-danger" aria-label="delete">
+                        Delete
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

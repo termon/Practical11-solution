@@ -1,0 +1,45 @@
+@model Student
+
+<!-- TBC - remove this view as it is replaced by use of a modal in Details view -->
+
+<partial name="_BreadCrumbs" model=@(new [] {
+    ("/","Home"),
+    ("/student","Students"),
+    ($"/student/details/{Model.Id}", $"{Model.Id}"),
+    ("","Delete")
+}) />
+
+<!-- Title bar -->
+<div class="border-bottom d-flex align-items-center justify-content-between mb-3">
+  <h3>Delete Student</h3>
+</div>
+
+<div class="card rounded shadow p-4">
+
+  <h4 class="text-danger">Are you sure?</h4>
+
+  <!-- display the student using a <dl> as per Details.cshtml -->
+  <dl class="row mt-3">
+    <dt class="col-4 pb-1">Name</dt>
+    <dd class="col-8 pb-1">@Model.Name</dd>
+
+    <dt class="col-4 pb-1">Course</dt>
+    <dd class="col-8 pb-1">@Model.Course</dd>
+
+    <dt class="col-4 pb-1">Age</dt>
+    <dd class="col-8 pb-1">@Model.Age</dd>
+
+    <dt class="col-4 pb-1">Email</dt>
+    <dd class="col-8 pb-1">@Model.Email</dd>
+
+    <dt class="col-4 pb-1">Classification</dt>
+    <dd class="col-8 pb-1">@Model.Classification</dd>
+  </dl>
+
+  <div class="mt-4">
+    <form asp-action="DeleteConfirm" asp-route-id="@Model.Id">
+      <button type="submit" class="btn btn-danger" aria-label="delete" title="delete">Delete</button>
+      <a class="btn btn-light border" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+    </form>
+  </div>
+</div>

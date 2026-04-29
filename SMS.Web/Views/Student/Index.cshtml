@@ -1,0 +1,66 @@
+@model Paged<Student>
+
+<partial name="_BreadCrumbs" model=@(new [] {
+    ("/","Home"),
+    ("","Students")
+}) />
+
+<!-- Title bar -->
+<div class="border-bottom d-flex align-items-center justify-content-between mb-4">
+    <h3>Student List</h3>
+    @if (User.IsInRole("admin"))
+    {
+        <a class="btn btn-sm btn-light border" asp-action="create" title="add student" aria-label="add student">
+            <i class="bi bi-plus"></i> 
+            <span class="d-none d-md-inline">Create</span>
+        </a>
+    }
+</div>
+
+<div class="card border rounded shadow p-4">
+    <!-- List of students -->
+     <table class="table table-hover">
+        <thead>
+            <tr> 
+                <th>
+                    <span>Id</span>
+                    <vc:sort-link column="id" />
+                </th>
+                <th>
+                    Name
+                    <vc:sort-link column="name" />
+                </th>
+                <th>
+                    <span>Course</span>
+                    <vc:sort-link column="course" />
+                </th>
+                <th class="d-none d-lg-table-cell">
+                    <span>Age</span>
+                    <vc:sort-link column="dob" />
+                </th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Data)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.Name</td>
+                    <td>@s.Course</td>
+                    <td class="d-none d-lg-table-cell">@s.Age</td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-sm btn-light border"
+                              title="View Student" aria-label="View Student">
+                            <i class="bi bi-eye-fill" title="view student"></i>
+                            <span class="d-none d-md-inline">View</span>
+                        </a>
+                    </td>
+                </tr>        
+            }
+        </tbody>
+    </table>
+
+    <vc:paginator pages="@Model" />
+
+</div>

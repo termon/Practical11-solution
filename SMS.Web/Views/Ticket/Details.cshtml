@@ -1,0 +1,56 @@
+@model Ticket
+
+<!-- Breadcrumbs using partial view -->
+<partial name="_Breadcrumbs" model=@(new [] { ("/", "Home"), ("/ticket", "Tickets"), ("","Close") })>
+    
+<!-- Title bar -->
+<div class="border-bottom d-flex align-items-center justify-content-between mb-3">
+    <h3>Ticket Details</h3>
+    <a class="btn btn-sm btn-light ms-2" asp-action="Index" title="Back to Tickets" aria-label="Back to Tickets">
+        <i class="bi bi-arrow-bar-left me-2"></i>
+        <span>Tickets</span>
+    </a>  
+</div>
+
+<div class="col card rounded shadow-lg p-4">
+    
+    <!-- Ticket Details Data List -->
+    <dl class="row">       
+        <dt class="col-4 pb-1">Id</dt>
+        <dd class="col-8 pb-1">@Model.Id</dd>
+
+        <dt class="col-4 pb-1">Created On</dt>
+        <dd class="col-8 pb-1">@Model.CreatedOn</dd>
+
+        <dt class="col-4 pb-1">Created By</dt>
+        <dd class="col-8 pb-1">@Model.Student?.Name</dd>
+     
+        <dt class="col-4 pb-1">Issue</dt>
+        <dd class="col-8 pb-1">@Html.Raw( Model.Issue.ParseMarkdown())</dd>
+         
+        <!-- only display resolution if ticket resolved -->
+        <div class="row" asp-condition=@(!Model.Active)>
+            <dt class="col-4 pb-1">Resolved On</dt>
+            <dd class="col-8 pb-1">@Model.ResolvedOn?.ToString("g")</dd>
+            <dt class="col-4">Resolution</dt>
+            <dd class="col-8">@Html.Raw( Model.Resolution.ParseMarkdown())</dd>
+        </div>
+    </dl>
+
+    <!-- Page Controls -->
+    <div class="mt-4 d-flex gap-2" id="closeTicketControls"> 
+        <!-- only show Close button if ticket is active -->   
+        <a asp-condition=@Model.Active asp-action="Close" asp-route-id="@Model.Id" class="btn btn-sm btn-primary" title="Close Ticket" aria-label="Close Ticket">
+            <i class="bi bi-award me-2"></i>
+            <span>Close</span>
+        </a>
+
+        <!-- re-open the ticket if it's not active (closed) -->
+        <form asp-condition=@(!Model.Active) asp-action="Open" asp-route-id="@Model.Id" class="form-inline">           
+            <button type="submit" class="btn btn-sm btn-primary">
+                <i class="bi bi-envelope-open me-2"></i>
+                <span>Re-Open</span>
+            </button>
+        </form>
+    </div>
+</div> 

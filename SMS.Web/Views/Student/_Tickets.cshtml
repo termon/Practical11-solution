@@ -1,0 +1,48 @@
+@model Student
+
+<!-- Title -->
+<div class="mb-3 d-flex border-bottom align-items-center justify-content-between mt-4">
+    <h3 class="text-secondary">Tickets</h3>
+    <!-- TBC - verify role before displaying navigation link -->
+    <a asp-condition="@User.HasOneOfRoles("admin,support")" asp-action="TicketCreate" asp-route-id="@Model.Id"
+           class="btn btn-sm btn-light border" title="Add Student" aria-label="create ticket">
+        <i class="bi bi-bag-plus-fill" title="create ticket"></i>
+        <span class="d-none d-md-inline">Add Ticket</span>
+    </a>
+</div>
+
+<div class="card rounded shadow p-4 mt-4">
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Issue</th>
+                <th>Created</th>
+                <th>Active</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr asp-condition="@(Model.Tickets.Count == 0)">
+                <td colspan="4">No tickets...</td>
+            </tr>
+            @foreach (var t in Model.Tickets)
+            {
+                <tr>
+                    <td>@t.Issue</td>
+                    <td>@t.CreatedOn</td>
+                    <td>
+                        <i asp-condition="@t.Active" class="bi bi-check-circle-fill text-success" title="active"></i>
+                        <i asp-condition="@(!t.Active)" class="bi bi-x-circle-fill text-danger" title="inactive"></i>
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="TicketDetails" asp-route-id="@t.Id" class="btn btn-sm btn-light border"
+                              title="View Ticket" aria-label="View Ticket">
+                            <i class="bi bi-eye-fill" title="view ticket"></i>
+                            <span class="d-none d-md-inline">View</span>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,23 @@
+﻿
+<h2>Javascript Demo Page</h2>
+
+<div class="fs-3" id="app">Hello, Ciao, Hallo</div>
+
+<button class="btn btn-light border" onclick="toggle()">Toggle</button>
+
+<script>
+function toggle() {
+  const app = document.getElementById("app");
+  app.classList.add("text-success");
+  app.classList.remove("fs-3");
+  app.classList.toggle("border");
+  app.classList.toggle("border-primary");
+  app.classList.toggle("p-3");
+  app.classList.toggle("m-3");
+}
+</script>
+
+
+
+
+

@@ -1,0 +1,12 @@
+@{
+    var message = TempData["Alert.Message"] ?? null;
+    var type    = TempData["Alert.Type"]    ?? null;
+}
+
+@if (message != null && type != null)
+{
+    <div class="alert alert-@type alert-dismissible fade show my-4" role="alert" aria-label="@type">            
+        @message
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>    
+}

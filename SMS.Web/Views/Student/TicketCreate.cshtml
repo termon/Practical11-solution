@@ -1,0 +1,39 @@
+@model Ticket
+
+<partial name="_BreadCrumbs" model=@(new [] {
+    ("/","Home"),
+    ("/student","Students"),
+    ($"/student/details/{Model.StudentId}", $"{Model.StudentId}"),
+    ("","Ticket")
+}) />
+
+<!-- Title bar -->
+<div class="border-bottom d-flex align-items-center justify-content-between mb-3">
+    <h3>Create Ticket</h3>
+</div>
+
+<div class="card shadow rounded p-4">
+
+    <form asp-action="TicketCreate" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        
+        <!-- hidden input to store the StudentId initialised via the controller action -->
+        <input type="hidden" asp-for="StudentId" />
+
+        <div class="">
+            <label asp-for="Issue" class="form-label fw-bold"></label>      
+            <textarea rows="5" asp-for="Issue" class="form-control"></textarea>
+            <span asp-validation-for="Issue" class="text-danger"></span>
+        </div>
+    
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary" aria-label="create">Create</button>
+            <a class="btn btn-light border" asp-action="Details" asp-route-id=@Model.StudentId aria-label="cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

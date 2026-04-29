@@ -1,0 +1,75 @@
+@model Student
+
+<partial name="_BreadCrumbs" model=@(new[] { 
+    ("/", "Home"), 
+    ("/student", "Students"), 
+    ("", $"{Model.Id}") }) 
+/>
+
+<!-- Title bar -->
+<div class="border-bottom d-flex align-items-center justify-content-between mb-3">
+    <h3>Student Details</h3>
+    <a asp-action="Index" class="btn btn-sm btn-light border" title="Student list" aria-label="Student list">
+        <i class="bi bi-arrow-bar-left"></i>
+        <span class="d-none d-md-inline">Students</span>
+    </a>
+</div>
+
+<div class="card rounded shadow p-4">
+
+    <div class="row">
+        <!-- Details and Navigation -->
+        <div class="col d-flex flex-column justify-content-between">
+
+            <!-- Student details -->
+            <div>
+                <dl class="row">
+                    <dt class="col-4 pb-1">Name</dt>
+                    <dd class="col-8 pb-1">@Model.Name</dd>
+
+                    <dt class="col-4 pb-1">Course</dt>
+                    <dd class="col-8 pb-1">@Model.Course</dd>
+
+                    <dt class="col-4 pb-1">Age</dt>
+                    <dd class="col-8 pb-1">@Model.Age</dd>
+
+                    <dt class="col-4 pb-1">Email</dt>
+                    <dd class="col-8 pb-1">@Model.Email</dd>
+
+                    <dt class="col-4 pb-1">Class</dt>
+                    <dd class="col-8 pb-1">@Model.Classification</dd>
+                </dl>
+            </div>
+
+            <!-- Navigation links -->
+            <div>
+                <!-- add role check before displaying navigation links -->
+                <a asp-condition="@User.HasOneOfRoles("admin,support")" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary border"
+                       aria-label="Edit student" title="Edit student">
+                    <i class="bi bi-pencil"></i>
+                    <span class="d-none d-md-inline">Edit</span>
+                </a>
+                
+                <!-- TBC - call delete modal and use asp-condition -->                
+                <button asp-condition=@User.IsInRole("admin") class="btn btn-sm btn-outline-danger border" data-bs-toggle="modal" data-bs-target="#deleteStudentModal">
+                    <i class="bi bi-trash"></i> 
+                   <span class="d-none d-md-inline">Delete</span>
+                </button> 
+            </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="col-2">
+            <!-- only display img when photo provided otherwise display suitable span -->
+            <img asp-condition="@(!string.IsNullOrWhiteSpace(Model.PhotoUrl))" src="@Model.PhotoUrl" class="img-fluid" alt="student photo" />
+            <span asp-condition="@(string.IsNullOrWhiteSpace(Model.PhotoUrl))" class="text-muted">No photo available</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- TBC - add delete confirmation modal -->
+<partial name="_Delete" />
+
+<!-- Tickets -->
+<partial name="_Tickets" />

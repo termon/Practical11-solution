@@ -1,0 +1,50 @@
+@model CreateTicketViewModel
+
+<partial name="_BreadCrumbs" model=@(new[] { ("/", "Home"), ("/ticket", "Tickets"), ("", "Create") }) />
+
+<!-- Title bar -->
+<div class="border-bottom d-flex align-items-center justify-content-between mb-3">
+    <h3>Create Ticket</h3>
+</div>
+
+<div class="card rounded shadow p-4">
+  
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+      
+        <div>
+            <label asp-for="StudentId" class="form-label"></label>
+            <select asp-for="StudentId" class="form-control" asp-items="@Model.Students">
+                <option selected disabled>Select Student</option>
+            </select>
+            <span asp-validation-for="StudentId" class="text-danger"></span>
+        </div>
+
+        <div class="mt-3">
+            <label asp-for="Issue" class="form-label"></label>
+            <textarea rows="5" asp-for="Issue" class="form-control"></textarea>
+            <span asp-validation-for="Issue" class="text-danger"></span>
+        </div>
+    
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a class="btn btn-light border" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+  
+    <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js">
+    </script>
+    <script>
+        const mde = new SimpleMDE();
+    </script>
+}
+@section Header {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
+}

@@ -1,0 +1,63 @@
+@model TicketSearchViewModel
+
+<partial name="_BreadCrumbs" model=@(new[] { ("/", "Home"), ("", "Tickets") }) />
+
+<div class="mb-3 d-flex border-bottom align-items-center justify-content-between">
+   <h3>Ticket List</h3>
+   <a asp-condition=@User.HasOneOfRoles("admin,support") asp-action="Create" class="btn btn-light btn-sm border" title="Create Ticket" aria-label="Create Ticket">
+      <i class="bi bi-plus"></i>
+      <span class="d-none d-md-inline">Create Ticket</span>
+   </a>
+</div>
+
+<partial name="_Search" /> <!-- search partial -->
+
+<div class="card rounded shadow p-4">
+   <table class="table">
+      <thead>
+         <tr>
+            <th>
+               <span>Id</span>
+               <vc:sort-link column="id" />
+            </th>
+            <th>
+               <span>Student</span>
+               <vc:sort-link column="student" />
+            </th>
+            <th>
+               <span>Issue</span>
+               <vc:sort-link column="issue" />
+            </th>
+            <th>
+               <span>Created</span>
+               <vc:sort-link column="createdon" />
+            </th>
+            <th>Status</th>
+            <th>Actions</th>
+         </tr>
+      </thead>
+      <tbody>
+         @foreach (var t in Model.Tickets.Data)
+         {
+            <tr>
+               <td>@t.Id</td>
+               <td>@t.Student?.Name</td>
+               <td>@t.Issue</td>
+               <td>@t.CreatedOn</td>
+               <td>
+                  <i asp-condition="@t.Active" class="bi bi-check-circle-fill text-success" title="active"></i>
+                  <i asp-condition="@(!t.Active)" class="bi bi-x-circle-fill text-danger" title="inactive"></i>
+               </td> 
+               <td>                 
+                  <a asp-action="Details" asp-route-id="@t.Id" class="btn btn-light btn-sm border" title="View Details" aria-label="View Details">
+                     <i class="bi bi-lightbulb mr-2"></i>
+                     <span class="d-none d-lg-inline">Details</span>
+                  </a>
+               </td>
+            </tr>
+         }
+   </tbody>
+</table>
+
+<vc:paginator pages="@Model.Tickets" />
+</div>
